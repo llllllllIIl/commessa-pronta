@@ -1,0 +1,287 @@
+/*
+  Lamiera, foglio, pellicola: la pagina è l'inox satinato, i dati stanno su fogli
+  bianchi, il blu è quello della pellicola che protegge le lamiere.
+  Il resto viene dal disegno tecnico: caselle da cartiglio, linee di quota, e uno
+  smusso a 45° sui pezzi da toccare o da vedere per primi.
+*/
+:root {
+  --lamiera: #dbe1e3;
+  --lamiera-scura: #c3ccd0;
+  --bordo: #7c8c94;
+  --foglio: #fff;
+  --inchiostro: #17252c;
+  --grafite: #46565e;
+  --pellicola: #17477f;
+  --verde: #14703f;
+  --giallo: #f7bd1c;
+  --rosso: #b9251f;
+  --smusso: 9px;
+
+  font-family: 'Saira Variable', 'Bahnschrift', sans-serif;
+  font-stretch: 88%;
+  font-weight: 450;
+  font-size: 16px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  color: var(--inchiostro);
+  background: var(--lamiera);
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+ul, ol { list-style: none; }
+strong, b { font-weight: 650; }
+a { color: var(--pellicola); }
+h1 { font-size: 1.75rem; font-weight: 650; font-stretch: 75%; line-height: 1.15; }
+h2 { font-size: 1.125rem; font-weight: 650; }
+main { max-width: 1500px; margin: 0 auto; padding: 18px 24px 48px; display: grid; gap: 14px; }
+main > * { min-width: 0; }
+.solo-lettore { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.n { text-align: right; }
+.numero { font-size: 1.25rem; font-stretch: 75%; white-space: nowrap; }
+.codice { color: var(--grafite); font-stretch: 75%; white-space: nowrap; }
+
+:focus-visible { outline: 3px solid var(--pellicola); outline-offset: 2px; }
+
+/* Pulsanti e caselle ------------------------------------------------------ */
+
+button, .pulsante, input, select {
+  font: inherit;
+  color: inherit;
+  min-height: 44px;
+  border: 1px solid var(--bordo);
+  border-radius: 2px;
+  background: var(--foglio);
+  padding: 6px 14px;
+}
+button, .pulsante { display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; text-decoration: none; font-weight: 600; }
+button:hover, .pulsante:hover { border-color: var(--inchiostro); }
+button:disabled { cursor: default; opacity: 0.5; }
+
+.principale {
+  border: 0;
+  border-radius: 0;
+  color: #fff;
+  background: linear-gradient(225deg, transparent var(--smusso), var(--pellicola) 0);
+}
+.principale:hover { --pellicola: #0f3563; }
+
+input[type='radio'], input[type='checkbox'] { min-height: 0; width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--pellicola); }
+input[type='search'] { width: 320px; max-width: 100%; }
+[aria-invalid='true'] { border-color: var(--rosso); box-shadow: inset 0 0 0 1px var(--rosso); }
+.errore { color: var(--rosso); font-weight: 600; }
+
+/* Testata ----------------------------------------------------------------- */
+
+.testata { background: var(--pellicola); color: #fff; padding: 10px 24px 0; display: flex; flex-wrap: wrap; align-items: end; gap: 6px 40px; }
+.marchio { padding-bottom: 10px; font-size: 1.125rem; }
+.marchio strong { font-stretch: 75%; font-size: 1.375rem; margin-right: 8px; }
+.testata nav { display: flex; gap: 2px; }
+.testata nav a { color: #fff; text-decoration: none; font-weight: 600; padding: 10px 18px; min-height: 44px; }
+.testata nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.testata nav a[aria-current] { color: var(--inchiostro); background: linear-gradient(225deg, transparent var(--smusso), var(--lamiera) 0); }
+.testata :focus-visible { outline-color: #fff; outline-offset: -4px; }
+.testata nav a[aria-current]:focus-visible { outline-color: var(--pellicola); }
+
+.titolo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+.titolo .pulsante { margin-left: auto; }
+
+/* Messaggi ---------------------------------------------------------------- */
+
+.avviso { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 12px 16px; background: var(--foglio); border-left: 8px solid var(--bordo); }
+.avviso p { max-width: 75ch; }
+.avviso.errore { border-color: var(--rosso); color: var(--inchiostro); font-weight: inherit; }
+.avviso.attenzione { border-color: var(--giallo); }
+.avviso.fatto { border-color: var(--verde); }
+.caricamento { padding: 14px 0; color: var(--grafite); }
+
+/* Semaforo ---------------------------------------------------------------- */
+
+.forma { flex: none; fill: currentColor; }
+.semaforo { display: flex; align-items: center; gap: 9px; padding: 0 12px; font-weight: 650; background: var(--lamiera-scura); }
+.semaforo.Verde { background: var(--verde); color: #fff; }
+.semaforo.Giallo { background: var(--giallo); }
+.semaforo.Rosso { background: var(--rosso); color: #fff; }
+
+.filtri { display: flex; flex-wrap: wrap; gap: 6px; }
+.filtri b { font-size: 1.25rem; font-stretch: 75%; line-height: 1; }
+.filtri .Verde .forma { color: var(--verde); }
+.filtri .Giallo .forma { color: var(--giallo); stroke: var(--inchiostro); stroke-width: 1.5; }
+.filtri .Rosso .forma { color: var(--rosso); }
+.filtri [aria-pressed='true'] { background: var(--inchiostro); border-color: var(--inchiostro); color: #fff; }
+.filtri [aria-pressed='true'] .forma { color: #fff; stroke: none; }
+
+/* Elenco delle commesse --------------------------------------------------- */
+
+.commessa-riga {
+  display: grid;
+  grid-template-columns: 148px 92px minmax(200px, 1fr) 96px minmax(300px, 1.35fr);
+  gap: 0 16px;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px 0 0;
+  text-align: left;
+}
+.commessa-riga.intestazione { min-height: 26px; font-size: 0.875rem; color: var(--grafite); }
+.commessa-riga.intestazione > :first-child { padding-left: 12px; }
+button.commessa-riga { border: 0; border-radius: 0; font-weight: inherit; }
+button.commessa-riga:hover { background: #f1f5f6; }
+.commesse li { margin-bottom: 3px; background: var(--foglio); }
+.commessa-riga .semaforo { align-self: stretch; }
+.lavoro { display: grid; line-height: 1.25; }
+.consegna { font-weight: 600; white-space: nowrap; }
+
+.quota { width: 100%; height: 52px; display: block; overflow: visible; font-size: 0.875rem; }
+.quota.testa { height: 26px; }
+.quota line { stroke: var(--inchiostro); stroke-width: 1; }
+.quota path, .quota text { fill: var(--inchiostro); }
+.quota .misura { font-size: 1rem; font-weight: 650; }
+.quota .nota { fill: var(--rosso); font-weight: 600; }
+.quota line.oggi { stroke: var(--pellicola); stroke-width: 1.5; }
+.quota text.oggi { fill: var(--pellicola); font-weight: 650; }
+.quota line.tardi { stroke: var(--rosso); stroke-dasharray: 4 3; }
+.quota.ritardo line:not(.oggi) { stroke: var(--rosso); }
+.quota.ritardo path, .quota.ritardo .misura { fill: var(--rosso); }
+.rombo { fill: var(--inchiostro); stroke: var(--foglio); stroke-width: 1.5; }
+.quota .rombo.tardi { fill: var(--rosso); }
+.legenda { display: flex; align-items: center; gap: 6px; justify-content: flex-end; padding: 6px 16px 0; font-size: 0.875rem; color: var(--grafite); }
+
+/* Tabelle ----------------------------------------------------------------- */
+
+table { border-collapse: collapse; width: 100%; background: var(--foglio); }
+th { text-align: left; font-weight: 600; font-size: 0.875rem; color: var(--grafite); background: var(--lamiera-scura); }
+th.n { text-align: right; }
+th, td { padding: 7px 12px; vertical-align: top; border-bottom: 1px solid var(--lamiera-scura); }
+td.n { white-space: nowrap; }
+.materiale { padding: 0 16px 16px 164px; }
+.materiale caption { text-align: left; font-weight: 650; padding: 10px 0 6px; }
+.materiale table { border: 1px solid var(--bordo); }
+.perche { display: block; }
+tr:has(+ tr > .perche) > td { border-bottom: 0; }
+td.perche { display: table-cell; padding-top: 0; }
+.ferma { display: block; width: fit-content; padding: 10px 0; color: var(--pellicola); font-weight: 650; }
+.manca td.n:nth-child(4) { font-weight: 650; }
+.scoperta .perche, .scoperta td.n:nth-child(4) { color: var(--rosso); font-weight: 650; }
+
+/* Reparto: si legge da un metro e si tocca con i guanti -------------------- */
+
+.reparto { display: grid; gap: 18px; font-size: 1.375rem; }
+.reparto h1 { font-size: 2.25rem; }
+.reparto > ul { display: grid; gap: 18px; }
+.reparto > ul > li { display: grid; grid-template-columns: 210px 1fr 260px; background: var(--foglio); }
+.reparto .semaforo { font-size: 1.5rem; padding: 0 20px; gap: 12px; }
+.reparto .semaforo .forma { width: 34px; height: 34px; }
+.reparto .lavoro { padding: 14px 24px; gap: 2px; }
+.reparto .lavoro h2 { font-size: 3rem; font-stretch: 75%; line-height: 1; }
+.reparto .descrizione { font-weight: 650; }
+.reparto button, .reparto .pulsante { min-height: 72px; font-size: 1.5rem; padding: 0 28px; }
+.reparto li .principale { --smusso: 22px; margin: 14px; min-height: 104px; font-size: 2.25rem; }
+
+.conferma { border: 0; padding: 26px 28px; width: min(760px, 100vw - 24px); max-height: calc(100vh - 24px); color: inherit; font-size: 1.375rem; }
+.conferma::backdrop { background: rgb(23 37 44 / 0.7); }
+.conferma h2 { font-size: 2.5rem; font-stretch: 75%; line-height: 1.1; margin-bottom: 6px; }
+.conferma ul { margin: 14px 0; border-top: 1px solid var(--bordo); }
+.conferma li { display: grid; grid-template-columns: 130px 1fr; gap: 18px; padding: 10px 0; border-bottom: 1px solid var(--bordo); }
+.conferma li > strong { text-align: right; white-space: nowrap; }
+.scelte { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+.conferma .scelte { margin-top: 22px; }
+.conferma .scelte button { flex: 1 1 220px; min-height: 92px; font-size: 1.75rem; }
+
+/* Bolle ------------------------------------------------------------------- */
+
+.bolle li { margin-bottom: 3px; }
+.bolle a { display: grid; grid-template-columns: 110px 300px 140px 200px 1fr; gap: 0 16px; align-items: center; min-height: 48px; padding: 4px 16px; background: var(--foglio); color: inherit; text-decoration: none; }
+.bolle a:hover { background: #f1f5f6; }
+.bolle .fornitore { font-weight: 600; }
+.da-risolvere { justify-self: start; padding: 3px 10px; font-weight: 650; background: var(--giallo); }
+
+/* La bolla sullo schermo ha le caselle dove le ha quella di carta. */
+.documento { background: var(--foglio); border: 1px solid var(--bordo); }
+.cartiglio { display: grid; grid-template-columns: 2fr 1fr 1fr 1.4fr; }
+.cartiglio > * { padding: 8px 14px 10px; border-right: 1px solid var(--bordo); border-bottom: 1px solid var(--bordo); }
+.cartiglio > :last-child { border-right: 0; }
+.cartiglio dt, .campo label { font-size: 0.875rem; color: var(--grafite); }
+.cartiglio dd { font-size: 1.25rem; font-weight: 650; }
+.campo { display: grid; gap: 3px; align-content: start; min-width: 0; }
+.campo input, .campo select { width: 100%; padding: 6px 10px; font-weight: 600; }
+.documento > .avviso, .documento > .scelte { margin: 14px; }
+
+.attesi { padding: 10px 14px; border-bottom: 1px solid var(--bordo); background: #eef2f3; }
+.attesi h2 { font-size: 1rem; }
+.attesi ul { display: flex; flex-wrap: wrap; gap: 2px 28px; }
+
+.righe > li + li { border-top: 1px solid var(--lamiera-scura); }
+.riga { display: grid; grid-template-columns: 130px 1fr 100px 180px; gap: 2px 16px; padding: 10px 14px; }
+.risolta { padding: 0 14px 10px 160px; color: var(--grafite); }
+.risolvi { margin: 0 14px 14px; padding: 12px 16px 14px; border-left: 8px solid var(--giallo); background: #eef2f3; }
+.risolvi legend { font-size: 1.125rem; font-weight: 650; padding: 0; float: left; }
+.risolvi legend + * { clear: both; }
+.scelta { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 5px 0; cursor: pointer; }
+.risolvi .principale { margin-top: 8px; min-width: 160px; }
+.associa { display: grid; grid-template-columns: minmax(0, 480px) auto; gap: 4px 24px; align-items: end; padding: 4px 0 4px 32px; }
+
+.righe-nuove li { display: grid; grid-template-columns: 220px 1fr 200px auto; gap: 10px 14px; align-items: start; padding: 10px 14px; border-bottom: 1px solid var(--lamiera-scura); }
+.righe-nuove button { margin-top: 24px; }
+
+/* Schermi stretti --------------------------------------------------------- */
+
+@media (max-width: 1000px) {
+  .commessa-riga { grid-template-columns: 148px 1fr auto; gap: 4px 14px; padding: 0 14px 0 0; }
+  .commessa-riga .lavoro { grid-column: 2 / -1; }
+  .commessa-riga .semaforo { grid-row: 1 / 4; }
+  .commessa-riga .quota { grid-column: 2 / -1; }
+  .commessa-riga .consegna { grid-area: 1 / 3; }
+  .commessa-riga > .numero, .commessa-riga > .consegna { padding-top: 8px; }
+  .commessa-riga.intestazione { display: none; }
+  .materiale { padding-left: 16px; }
+  .reparto > ul > li { grid-template-columns: 1fr 230px; }
+  .reparto .semaforo { grid-column: 1 / -1; padding: 8px 20px; }
+}
+
+@media (max-width: 680px) {
+  main { padding: 14px 12px 40px; }
+  .testata { padding: 8px 0 0; }
+  .marchio { padding: 0 12px 4px; }
+  .testata nav { width: 100%; }
+  .testata nav a { flex: 1 1 auto; padding: 10px 4px; text-align: center; }
+
+  .commessa-riga { grid-template-columns: 128px 1fr auto; gap: 4px 12px; padding: 0 12px 0 0; }
+  .commessa-riga .semaforo { grid-row: 1; min-height: 34px; }
+  .commessa-riga > .numero, .commessa-riga > .consegna { padding-top: 0; }
+  .commessa-riga .lavoro, .commessa-riga .quota { grid-column: 1 / -1; margin-left: 12px; }
+  .commessa-riga .quota { width: calc(100% - 12px); }
+  .materiale { padding: 0 12px 12px; }
+
+  th, td { padding: 7px 6px; }
+  th { font-stretch: 65%; }
+  .titolo .pulsante { margin-left: 0; }
+  .titolo .pulsante, input[type='search'] { width: 100%; }
+
+  .bolle a { grid-template-columns: 1fr auto; padding: 8px 12px; gap: 2px 12px; }
+  .bolle .fornitore { grid-row: 2; grid-column: 1 / -1; }
+  .bolle span:nth-child(odd) { justify-self: end; }
+
+  .cartiglio { grid-template-columns: 1fr 1fr; }
+  .cartiglio > :first-child, .cartiglio > :last-child { grid-column: 1 / -1; border-right: 0; }
+  .cartiglio > :nth-child(3) { border-right: 0; }
+  .riga { grid-template-columns: 1fr auto; }
+  .riga strong { grid-area: 1 / 1 / 2 / 3; }
+  .riga .n { grid-area: 2 / 2; }
+  .riga .nostro { grid-column: 1 / -1; }
+  .risolta { padding-left: 14px; }
+  .associa { grid-template-columns: 1fr; padding-left: 0; }
+  .righe-nuove li { grid-template-columns: 1fr 110px; }
+  .righe-nuove .campo:first-child { grid-column: 1 / -1; }
+  .righe-nuove .campo:nth-child(2) { grid-column: 1 / -1; }
+  .scelte button { flex: 1 1 auto; }
+
+  .reparto { font-size: 1.125rem; }
+  .reparto h1 { font-size: 1.75rem; }
+  .reparto > ul > li { grid-template-columns: 1fr; }
+  .reparto li .principale { margin: 0 14px 14px; min-height: 84px; }
+  .conferma { padding: 18px; font-size: 1.125rem; }
+  .conferma h2 { font-size: 2rem; }
+  .conferma li { grid-template-columns: 80px 1fr; gap: 12px; }
+}

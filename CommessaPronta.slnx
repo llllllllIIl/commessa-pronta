@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="server/CommessaPronta.Server.csproj" />
+  <Project Path="test/CommessaPronta.Test.csproj" />
+</Solution>

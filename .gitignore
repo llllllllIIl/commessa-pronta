@@ -1,0 +1,22 @@
+# Compilazione .NET
+bin/
+obj/
+TestResults/
+
+# Database SQLite locale
+*.db
+*.db-shm
+*.db-wal
+
+# Pagine
+node_modules/
+
+# Editor
+.vs/
+.vscode/
+.idea/
+*.user
+
+# Segreti
+.env
+.env.*
