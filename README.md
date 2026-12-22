@@ -67,7 +67,7 @@ Le schermate hanno test loro, con un server finto: `npm ci` e poi `npm test` den
 | SQLite, su PC Windows | 88 test su 88 superati, il 22 dicembre 2026 (circa 20 secondi; la prima volta, compilando da zero, tra 45 e 75) |
 | Schermate, su PC Windows | 53 test su 53 superati, il 22 dicembre 2026 (circa 11 secondi) |
 | Percorso completo nel browser, con il server vero | provato il 22 dicembre 2026 con Chromium a 1366×768 e 390×844: bolla con codice sconosciuto, associazione, commessa da rossa a verde, avvio, giacenza che scende da 6 a 1. È una prova fatta a parte, non un test del progetto |
-| SQL Server, su GitHub Actions | **non ancora eseguito**: il file è pronto, ma il progetto non è ancora stato pubblicato |
+| SQLite e SQL Server 2022, su GitHub Actions | 88 test su 88 superati con entrambi i database, il 23 dicembre 2026. Girano di nuovo a ogni modifica |
 
 ## Com'è fatto
 
